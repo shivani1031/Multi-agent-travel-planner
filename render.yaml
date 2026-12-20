@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: travel-planner-app
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run frontend.py --server.port=$PORT --server.address=0.0.0.0
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: langgraph-memory-db
+          property: connectionString
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: AVIATION_STACK_API_KEY
+        sync: false
+      - key: OPENWEATHER_API_KEY
+        sync: false
+
+databases:
+  - name: langgraph-memory-db
+    databaseName: langgraph_memory_demo
